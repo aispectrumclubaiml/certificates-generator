@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Certificate</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 40px;
+    }
+
+    body {
+      font-family: "Times New Roman", serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: #fff;
+    }
+
+    .certificate {
+      border: 12px solid #5c2e91;
+      padding: 40px;
+      height: 95%;
+      position: relative;
+    }
+
+    .header {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .subheader {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: bold;
+      color: #c0902f;
+      margin: 20px 0 10px 0;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .content {
+      font-size: 16px;
+      text-align: justify;
+      margin: 0 auto;
+      width: 80%;
+      line-height: 1.6;
+    }
+
+    .name {
+      font-size: 20px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #000;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 40px;
+      width: 90%;
+      left: 5%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .sign {
+      text-align: center;
+    }
+
+    .qr {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+    }
+
+    .qr img {
+      width: 80px;
+      height: 80px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="certificate">
+    <div class="header">R.V.R. & J.C. COLLEGE OF ENGINEERING</div>
+    <div class="subheader">
+      NAAC A+, Approved by AICTE, Accredited by NBA, Guntur, Andhra Pradesh, India
+    </div>
+
+    <div class="title">CERTIFICATE</div>
+    <div class="subtitle">OF PARTICIPATION</div>
+
+    <div class="content">
+      This is to certify that <span class="name">{{ name }}</span>
+      bearing Regd. No. <span class="highlight">{{ regd }}</span>
+      has successfully participated in the event
+      <span class="highlight">{{ event }}</span>
+      held on <span class="highlight">{{ date }}</span>, organized by
+      <span class="highlight">{{ issued_by }}</span>.
+    </div>
+
+    <div class="footer">
+      <div class="sign">
+        <div>Dr. K. Kareteeka Pavan</div>
+        <div>HOD, MCA</div>
+      </div>
+      <div class="sign">
+        <div>Dr. Kolla Srinivas</div>
+        <div>Principal</div>
+      </div>
+    </div>
+
+    <div class="qr">
+      <img src="{{ qr_image }}" alt="QR Code" />
+    </div>
+  </div>
+</body>
+
+</html>

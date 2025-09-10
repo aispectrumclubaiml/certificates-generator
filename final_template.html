@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participation Certificate - AIML Arena | Club AI Spectrum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Merriweather&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        body {
+            width: 297mm;
+            height: 210mm;
+        }
+
+        .container {
+            width: 100%;
+            height: 100%;
+            background: url('Cert-bg.jpg') no-repeat center center;
+            background-size: 100% 100%;
+            position: relative;
+            padding: 20mm;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* text-align: center; */
+        }
+
+        .matter {
+            max-width: 90%;
+            min-width: 90%;
+            font-family: "Times New Roman", serif;
+            color: #2c3e50;
+        }
+
+        .matter p {
+            font-size: 16pt;
+            line-height: 1.6;
+            word-wrap: break-word;
+            white-space: normal;
+            font-style: italic;
+        }
+
+        .qr-code {
+            position: absolute;
+            bottom: 15mm;
+            right: 20mm;
+            width: 35mm;
+            height: 35mm;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="matter">
+            <!-- <p>
+                This is to certify that <strong>Mr./Ms. {{ name }} , </strong> <br>
+                Regd. No: <strong> {{ regd }} </strong>  of <strong> {{ dept }} </strong> Department has successfully participated in the event <strong>AIML ARENA</strong> organized by <strong>Club AI Spectrum</strong>
+                during the academic year 2025 - 26.
+            </p> -->
+            <p>
+                This is to certify that
+                <strong>Mr./Ms. {{ name }}, {% if name|length > 25 %}<br>{% endif %}</strong>
+                <span>Regd. No: <strong>{{ regd }}</strong></span>
+                of <strong>{{ dept }}</strong> Department
+                has successfully participated in the event
+                <strong>AIML ARENA</strong> organized by
+                <strong>Club AI Spectrum</strong>
+                during the academic year 2025 - 26.
+            </p>
+
+        </div>
+        <img src="{{ qr_image }}" alt="QR Code" class="qr-code">
+    </div>
+</body>
+
+</html>
